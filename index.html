@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>G Shlok | Portfolio</title>
-  <meta name="description" content="Shlok — Information Science undergrad at RVCE and AI intern at Rilo. I build AI agents and automations.">
+  <meta name="description" content="Shlok — Information Science undergrad at RVCE and Ads Operations intern at Gushwork. I build AI agents and automations.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
     <div style="position:absolute; left:var(--gx2, 90%); top:var(--gy2, 40%); width:115vw; height:118vh; transform:translate(-50%,-50%); pointer-events:none; z-index:0; animation:breathe 11s ease-in-out infinite 1s; background:radial-gradient(closest-side, rgba(255,186,0,calc(var(--glow)*0.48)) 0%, rgba(255,150,0,calc(var(--glow)*0.15)) 48%, rgba(11,11,11,0) 74%); filter:blur(8px);"></div>
 
     <div style="position:relative; z-index:2; max-width:540px;">
-      <p style="margin:0; font-size:clamp(15px,1.5vw,20px); line-height:1.5; letter-spacing:-0.01em; color:#ECECE8;">Information Science undergrad at RVCE,<br><span style="font-weight: 700; color: var(--accent);">AI Intern @ Rilo</span></p>
+      <p style="margin:0; font-size:clamp(15px,1.5vw,20px); line-height:1.5; letter-spacing:-0.01em; color:#ECECE8;">Information Science undergrad at RVCE,<br><span style="font-weight: 700; color: var(--accent);">Ads Ops Intern @ Gushwork</span></p>
     </div>
 
     <div style="flex:1; min-height:30px;"></div>
@@ -60,7 +60,7 @@
   <section id="about" class="grid-2" style="position:relative; padding:clamp(64px,9vw,150px) clamp(22px,3vw,46px); display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(34px,5vw,84px); align-items:center;">
     <div class="reveal" style="position:relative;">
       <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:rgba(244,244,242,0.42); margin-bottom:clamp(28px,4vw,56px);">(01) — ABOUT</div>
-      <p id="about-text" style="margin:0; font-size:clamp(24px,2.7vw,42px); line-height:1.32; letter-spacing:-0.015em; color:#F1F1EE; max-width:20ch;">I am&nbsp;<span style="font-weight: 700; color: var(--accent);">Shlok</span>. A 4th Sem Information Science undergraduate at RVCE and AI intern at Rilo, I build AI agents and automations.</p>
+      <p id="about-text" style="margin:0; font-size:clamp(24px,2.7vw,42px); line-height:1.32; letter-spacing:-0.015em; color:#F1F1EE; max-width:20ch;">I am&nbsp;<span style="font-weight: 700; color: var(--accent);">Shlok</span>. A 4th Sem Information Science undergraduate at RVCE and Ads Operations intern at Gushwork, I build AI agents and automations.</p>
       <a href="#timeline" class="info-link" style="display:inline-flex; align-items:center; gap:8px; margin-top:clamp(30px,4vw,52px); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.16em; color:var(--accent); text-decoration:none;">INFO <span style="display:inline-block;">↓</span></a>
     </div>
 
@@ -222,7 +222,8 @@
   ];
 
   var timeline = [
-    { kind: 'Work', date: 'Jun 2026 — Present', title: 'AI Intern', org: 'Rilo · Bangalore, Karnataka', links: [{ label: 'Website', href: 'https://www.getrilo.ai' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/getriloai/' }] },
+    { kind: 'Work', date: 'Oct 2026 — Present', title: 'Ads Operations Intern', org: 'Gushwork · Bangalore, Karnataka', links: [{ label: 'Website', href: 'https://www.gushwork.ai' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/gushwork/' }] },
+    { kind: 'Work', date: 'Jun 2026 — Sep 2026', title: 'AI Intern', org: 'Rilo · Bangalore, Karnataka', links: [{ label: 'Website', href: 'https://www.getrilo.ai' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/getriloai/' }] },
     { kind: 'Work', date: 'Nov 2025 — Jan 2026', title: 'Automation Intern', org: 'Rilo · Bangalore, Karnataka', links: [{ label: 'Website', href: 'https://www.getrilo.ai' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/getriloai/' }] },
     { kind: 'Work', date: 'Dec 2024 — Present', title: 'Volunteer & Event Organizer', org: 'Coding Club, RV College of Engineering · Bangalore', links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/coding-club-rvce/' }] },
     { kind: 'Education', date: '2024 — Present', title: 'BE in Information Science', org: 'RV College of Engineering', links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/school/rvcengineering/' }] },
@@ -257,18 +258,42 @@
       return;
     }
 
+    var n = shots.length;
     shots.forEach(function (s, k) {
       var c = document.createElement('div');
-      c.className = 'stack-card' + (k === 0 ? ' front' : '');
-      c.style.setProperty('--d', String(k));      // depth → CSS drives the fan on hover
-      c.style.setProperty('--z', String(50 - k)); // rest: first shot on top
-      c.style.setProperty('--zh', String(50 + k));// hover: deeper cards come forward
+      var o = k - (n - 1) / 2;                       // fan slot: -0.5 / +0.5 for two cards
+      c.className = 'stack-card';
+      c.style.setProperty('--o', String(o));
+      c.style.setProperty('--a', String(Math.abs(o)));
       c._shot = s;
+      c._k = k;
       c.innerHTML = '<img src="' + esc(s.src) + '" alt="' + esc(s.cap) + '" loading="lazy">' +
         '<div class="stack-cap">' + esc(s.cap) + '</div>';
       stackEl.appendChild(c);
     });
+    focusCard(0);
   }
+
+  // bring card k to the top; the rest keep their relative order beneath it
+  var focusIdx = 0;
+  function focusCard(k) {
+    var cards = stackEl.querySelectorAll('.stack-card');
+    var n = cards.length;
+    focusIdx = k;
+    Array.prototype.forEach.call(cards, function (c) {
+      var r = (c._k - k + n) % n;                    // rank: 0 = on top
+      c.style.setProperty('--r', String(r));
+      c.style.setProperty('--z', String(r === 0 ? 60 : 50 - r));
+      c.classList.toggle('front', r === 0);
+    });
+  }
+
+  // hovering a card in the fanned deck brings it to the top (and it stays there)
+  stackEl.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'touch' || !stackEl.classList.contains('multi')) return;
+    var card = e.target.closest ? e.target.closest('.stack-card') : null;
+    if (card && card._k !== undefined && card._k !== focusIdx) focusCard(card._k);
+  });
 
   function buildSummary(w) {
     var pills = w.tech.map(function (t) { return '<span class="ps-pill">' + esc(t) + '</span>'; }).join('');
@@ -472,7 +497,7 @@
     var twSegments = [
       { t: 'I am ' },
       { t: 'Shlok', cls: 'tw-accent' },
-      { t: '. A 4th Sem Information Science undergraduate at RVCE and AI intern at Rilo, I build AI agents and automations.' }
+      { t: '. A 4th Sem Information Science undergraduate at RVCE and Ads Operations intern at Gushwork, I build AI agents and automations.' }
     ];
     // lock in the final height so the layout doesn't jump while typing
     aboutP.style.minHeight = aboutP.offsetHeight + 'px';

@@ -143,28 +143,54 @@ html {
   border: 1px solid rgba(245,224,0,0.18);
   background: #0d0d0c;
   box-shadow: 0 22px 55px rgba(0,0,0,0.55);
-  transform-origin: bottom center;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .4s ease, box-shadow .4s ease;
-  will-change: transform;
-  /* rest: a tight, neat pile */
-  transform: translate(calc(var(--d, 0) * 4px), calc(var(--d, 0) * 4px)) scale(calc(1 - var(--d, 0) * 0.03));
-  filter: brightness(calc(1 - var(--d, 0) * 0.13));
+  transform-origin: 50% 100%;
+  /* z-index flips a beat after the card starts growing/brightening, so the swap
+     reads as the card rising forward rather than snapping through the other one */
+  transition:
+    transform .6s cubic-bezier(.22,1,.36,1),
+    filter .45s ease,
+    box-shadow .45s ease,
+    z-index 0s linear .12s;
+  will-change: transform, filter;
+  /* rest: a tight, neat pile — rank 0 (the focused card) on top */
+  transform: translate(calc(var(--r, 0) * 6px), calc(var(--r, 0) * 5px)) scale(calc(1 - var(--r, 0) * 0.035));
+  filter: brightness(calc(1 - var(--r, 0) * 0.2));
 }
 /* full image — never cropped or squished */
-.stack-card img { display: block; width: 100%; height: auto; }
+.stack-card img { display: block; width: 100%; height: auto; pointer-events: none; }
 .stack-card.front { box-shadow: 0 28px 70px rgba(0,0,0,0.62); }
 
-/* hover the deck → deeper cards come forward and fan up/out like a held hand */
-.card-stack:hover .stack-card {
-  z-index: var(--zh, 50);
-  transform: translate(calc(var(--d, 0) * 30px), calc(-8px - var(--d, 0) * 48px)) rotate(calc(var(--d, 0) * 5deg)) scale(1);
-  filter: brightness(1);
-  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+/* single card: a gentle lift on hover */
+.card-stack:not(.multi):hover .stack-card { transform: scale(1.015); box-shadow: 0 34px 80px rgba(0,0,0,0.66); }
+
+/* hover the deck → cards spread into fixed slots like a held hand.
+   Slots never move while hovering, so the card under the cursor stays under it. */
+.card-stack.multi:hover .stack-card {
+  transform:
+    translate(calc(var(--o, 0) * 22%), calc(var(--o, 0) * -44px + var(--a, 0) * 10px))
+    rotate(calc(var(--o, 0) * 4.5deg))
+    scale(.82);
+  filter: brightness(.5) saturate(.85);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.55);
 }
-/* the bigger primary card zooms out behind the surfaced one (multi-card decks only) */
+/* the focused card sits on top at full brightness */
 .card-stack.multi:hover .stack-card.front {
-  transform: translateY(10px) scale(0.86);
-  filter: brightness(0.68);
+  transform:
+    translate(calc(var(--o, 0) * 22%), calc(var(--o, 0) * -44px + var(--a, 0) * 10px))
+    rotate(calc(var(--o, 0) * 4.5deg))
+    scale(.85);
+  filter: brightness(1) saturate(1);
+  box-shadow: 0 34px 80px rgba(0,0,0,0.7);
+}
+/* the card under the cursor grows a touch more (scale only, so it never slides out from under the pointer) */
+.card-stack.multi:hover .stack-card.front:hover {
+  transform:
+    translate(calc(var(--o, 0) * 22%), calc(var(--o, 0) * -44px + var(--a, 0) * 10px))
+    rotate(calc(var(--o, 0) * 4.5deg))
+    scale(.87);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-card { transition: filter .2s ease, box-shadow .2s ease, z-index 0s; }
 }
 /* once the summary is open, images become clickable to enlarge */
 .card-stack.zoomable .stack-card { cursor: zoom-in; }
